@@ -16,6 +16,11 @@
     ];
 
     extraConfig = ''
+      # --- prefix ----------------------------------------------------------
+      set -g prefix C-a
+      unbind C-b
+      bind C-a send-prefix
+
       # --- theme -----------------------------------------------------------
       set -g @catppuccin_flavor "mocha"
       set -g @catppuccin_window_status_style "rounded"
@@ -25,6 +30,8 @@
       set -g status-position bottom
       set -g status-left-length 40
       set -g status-right-length 60
+      # prefix indicator: bar label flips while the prefix key is held
+      set -g status-left "#{?client_prefix,#[bg=#f38ba8]#[fg=#1e1e2e]#[bold] PREFIX ,#[bg=#89b4fa]#[fg=#1e1e2e]#[bold] #S }#[bg=#1e1e2e]#[fg=#cdd6f4] "
       # battery widget (script below) + clock
       set -g status-right "#(~/.local/bin/tmux-battery) #[fg=#cdd6f4]| %H:%M "
 
