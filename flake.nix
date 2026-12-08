@@ -11,6 +11,9 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     nixos-unified.url = "github:srid/nixos-unified";
 
+    spicetify-nix.url = "github:Gerg-L/spicetify-nix/a14e0837b28bfcb8ba2fffde0f8d74a114a54cc9";
+    spicetify-nix.inputs.nixpkgs.follows = "nixpkgs";
+
     # Software inputs
     nix-index-database.url = "github:nix-community/nix-index-database";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
