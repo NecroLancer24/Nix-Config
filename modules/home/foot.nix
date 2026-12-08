@@ -1,7 +1,7 @@
 { pkgs, lib, ... }:
 {
   # Linux-only terminal; the home module folder is shared with darwin builds.
-  programs.foot = lib.mkIf pkgs.stdenv.isLinux {
+  programs.foot = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     settings = {
       main = {
