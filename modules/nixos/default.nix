@@ -13,4 +13,5 @@
     ./printing.nix
   ];
   services.openssh.enable = true;
+  programs.fish.enable = true;
 }
