@@ -13,6 +13,9 @@
       prettier
       ripgrep
       fd
+      # treesitter parser builds
+      tree-sitter
+      gcc
     ];
   };
 
