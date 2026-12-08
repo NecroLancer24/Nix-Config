@@ -5,6 +5,7 @@
   imports = [
     flake.inputs.self.nixosModules.common
     ./audio.nix
+    ./docker.nix
     ./locale.nix
     ./network.nix
     ./nix.nix
