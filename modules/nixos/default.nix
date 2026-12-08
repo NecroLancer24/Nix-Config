@@ -4,6 +4,7 @@
 {
   imports = [
     flake.inputs.self.nixosModules.common
+    ./nix.nix
   ];
   services.openssh.enable = true;
 }
