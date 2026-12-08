@@ -1,9 +1,9 @@
 { pkgs, ... }:
 {
-  programs.firefox.enable = true;
   environment.systemPackages = with pkgs; [
     git
     wget
     curl
+    google-chrome
   ];
 }
