@@ -4,7 +4,12 @@
 {
   imports = [
     flake.inputs.self.nixosModules.common
+    ./audio.nix
+    ./locale.nix
+    ./network.nix
     ./nix.nix
+    ./packages.nix
+    ./printing.nix
   ];
   services.openssh.enable = true;
 }
