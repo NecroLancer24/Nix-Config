@@ -1,38 +1,20 @@
 { ... }:
 {
   programs = {
-    # on macOS, you probably don't need this
-    bash = {
-      enable = true;
-      initExtra = ''
-        # Custom bash profile goes here
-      '';
-    };
+    # Fallback shell, system scripts.
+    bash.enable = true;
 
-    # For macOS's default shell.
-    zsh = {
+    fish = {
       enable = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
-      enableCompletion = true;
-      envExtra = ''
-        # Custom ~/.zshenv goes here
-      '';
-      profileExtra = ''
-        # Custom ~/.zprofile goes here
-      '';
-      loginExtra = ''
-        # Custom ~/.zlogin goes here
-      '';
-      logoutExtra = ''
-        # Custom ~/.zlogout goes here
+      interactiveShellInit = ''
+        set -g fish_greeting
       '';
     };
 
     # Type `z <pat>` to cd to some directory
     zoxide.enable = true;
 
-    # Better shell prompt!
+    # Better shell prompt! (hooks into fish automatically)
     starship = {
       enable = true;
       settings = {

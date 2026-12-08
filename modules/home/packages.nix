@@ -23,7 +23,12 @@
     # On ubuntu, we need this less for `man home-configuration.nix`'s pager to
     # work.
     less
+
+    # Fonts
+    nerd-fonts.jetbrains-mono
   ];
+
+  fonts.fontconfig.enable = true;
 
   # Programs natively supported by home-manager.
   # They can be configured in `programs.*` instead of using home.packages.

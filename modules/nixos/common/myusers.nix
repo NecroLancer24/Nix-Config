@@ -31,13 +31,18 @@ in
           home = "/Users/${name}";
         } // lib.optionalAttrs pkgs.stdenv.isLinux {
         isNormalUser = true;
+        extraGroups = [ "wheel" "networkmanager" ];
+        shell = pkgs.fish;
       }
     );
 
     # Enable home-manager for our user
-    home-manager.users = mapListToAttrs config.myusers (name: {
-      imports = [ (self + /configurations/home/${name}.nix) ];
-    });
+    home-manager = {
+      backupFileExtension = "hm-backup";
+      users = mapListToAttrs config.myusers (name: {
+        imports = [ (self + /configurations/home/${name}.nix) ];
+      });
+    };
 
     # All users can add Nix caches.
     nix.settings.trusted-users = [

@@ -16,5 +16,5 @@ in
     email = "razantegar7@gmail.com";
   };
 
-  home.stateVersion = "24.11";
+  home.stateVersion = "26.11";
 }
