@@ -10,6 +10,7 @@
     ./network.nix
     ./nix.nix
     ./packages.nix
+    ./plymouth.nix
     ./printing.nix
   ];
   services.openssh.enable = true;
