@@ -13,6 +13,19 @@
     tree
     gnumake
 
+    # Dev toolchains
+    ## PHP / Laravel
+    php
+    phpPackages.composer
+    ## Web / Next.js
+    nodejs
+    pnpm
+    ## Rust
+    rustc
+    cargo
+    rustfmt
+    clippy
+
     # Nix dev
     cachix
     nil # Nix language server
