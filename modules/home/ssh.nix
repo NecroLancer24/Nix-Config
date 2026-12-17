@@ -2,7 +2,11 @@
 {
   programs.ssh = {
     enable = true;
-    matchBlocks = {
+    enableDefaultConfig = false;
+    settings = {
+      "*" = {
+        addKeysToAgent = "yes";
+      };
       "github.com" = {
         user = "git";
         identityFile = "~/.ssh/id_ed25519";
