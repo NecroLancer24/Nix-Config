@@ -37,12 +37,21 @@ return {
     },
     -- enable servers that you already have installed without mason
     servers = {
+      -- Web: Next.js
       "ts_ls",
       "tailwindcss",
       "eslint",
       "cssls",
       "html",
       "jsonls",
+      "emmet_language_server",
+
+      -- PHP: Laravel
+      "phpactor",
+      -- "intelephense", -- alternative PHP LSP (package must be on PATH; swap with phpactor)
+
+      -- Rust
+      "rust_analyzer",
     },
     -- customize language server configuration passed to `vim.lsp.config`
     -- client specific configuration can also go in `lsp/` in your configuration root (see `:h lsp-config`)
