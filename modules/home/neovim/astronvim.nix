@@ -5,17 +5,34 @@
     defaultEditor = true;
     viAlias = true;
     extraPackages = with pkgs; [
-      # Next.js toolchain, available on PATH for AstroLSP
-      nodejs
-      typescript-language-server
-      tailwindcss-language-server
-      vscode-langservers-extracted # eslint, css, html, json
-      prettier
+      # --- Common -------------------------------------------------------
       ripgrep
       fd
+      nodejs # runtime for many language servers
       # treesitter parser builds
       tree-sitter
       gcc
+
+      # --- Web: Next.js / TypeScript -------------------------------------
+      typescript-language-server
+      tailwindcss-language-server
+      vscode-langservers-extracted # eslint, css, html, json
+      emmet-language-server
+      prettier
+
+      # --- PHP: Laravel --------------------------------------------------
+      php
+      phpactor # PHP LSP - swap for intelephense if you prefer
+      phpPackages.composer
+      phpPackages.php-cs-fixer # Pint is a php-cs-fixer wrapper
+      blade-formatter
+
+      # --- Rust ----------------------------------------------------------
+      rust-analyzer
+      rustc
+      cargo
+      clippy
+      rustfmt
     ];
   };
 
