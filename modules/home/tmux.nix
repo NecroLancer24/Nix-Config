@@ -36,6 +36,9 @@
       set -g status-right "#(~/.local/bin/tmux-battery) #[fg=#cdd6f4]| %H:%M "
 
       # --- behaviour -------------------------------------------------------
+      # new windows start in the current pane's directory
+      bind c new-window -c "#{pane_current_path}"
+
       set -g renumber-windows on
       set -g focus-events on
       setw -g aggressive-resize on
