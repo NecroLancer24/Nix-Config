@@ -12,6 +12,7 @@
     ./packages.nix
     ./plymouth.nix
     ./printing.nix
+    ./virtualbox.nix
   ];
   services.openssh.enable = true;
   programs.fish.enable = true;

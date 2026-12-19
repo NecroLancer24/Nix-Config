@@ -43,6 +43,7 @@
 
     # Desktop apps
     obsidian
+    virtualbox
 
     # Fonts
     nerd-fonts.jetbrains-mono
