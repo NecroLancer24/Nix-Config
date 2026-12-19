@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
   programs.neovim = {
     enable = true;
@@ -36,8 +36,12 @@
     ];
   };
 
-  xdg.configFile."nvim" = {
-    source = ./astronvim;
-    recursive = true;
-  };
+  # Seed ~/.config/nvim once from this repo; afterwards it is a normal
+  # writable directory - edit it directly, no rebuild needed.
+  home.activation.astronvimConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ ! -e "$HOME/.config/nvim/init.lua" ]; then
+      mkdir -p "$HOME/.config/nvim"
+      cp -r --no-preserve=mode ${./astronvim}/. "$HOME/.config/nvim/"
+    fi
+  '';
 }
