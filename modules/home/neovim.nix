@@ -1,15 +1,17 @@
-{ pkgs, lib, ... }:
+{ pkgs, ... }:
 {
   programs.neovim = {
     enable = true;
     defaultEditor = true;
     viAlias = true;
+
+    # Language tooling must be on Neovim's PATH to be usable.
+    # Your nvim config itself lives in ~/.config/nvim (editable, no rebuild).
     extraPackages = with pkgs; [
       # --- Common -------------------------------------------------------
       ripgrep
       fd
-      nodejs # runtime for many language servers
-      # treesitter parser builds
+      nodejs
       tree-sitter
       gcc
 
@@ -22,9 +24,9 @@
 
       # --- PHP: Laravel --------------------------------------------------
       php
-      phpactor # PHP LSP - swap for intelephense if you prefer
+      phpactor
       phpPackages.composer
-      phpPackages.php-cs-fixer # Pint is a php-cs-fixer wrapper
+      phpPackages.php-cs-fixer
       blade-formatter
 
       # --- Rust ----------------------------------------------------------
@@ -35,13 +37,4 @@
       rustfmt
     ];
   };
-
-  # Seed ~/.config/nvim once from this repo; afterwards it is a normal
-  # writable directory - edit it directly, no rebuild needed.
-  home.activation.astronvimConfig = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [ ! -e "$HOME/.config/nvim/init.lua" ]; then
-      mkdir -p "$HOME/.config/nvim"
-      cp -r --no-preserve=mode ${./astronvim}/. "$HOME/.config/nvim/"
-    fi
-  '';
 }
