@@ -13,7 +13,9 @@
     tree
     gnumake
     unzip
-    python3
+    # python3 with pynvim importable, so Neovim's provider works
+    # without home-manager touching ~/.config/nvim.
+    (python3.withPackages (ps: [ ps.pynvim ]))
 
     # Dev toolchains
     ## PHP / Laravel

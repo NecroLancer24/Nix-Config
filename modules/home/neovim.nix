@@ -4,8 +4,6 @@
     enable = true;
     defaultEditor = true;
     viAlias = true;
-    # Python3 provider with pynvim, for plugins written in Python.
-    withPython3 = true;
 
     # Language tooling must be on Neovim's PATH to be usable.
     # Your nvim config itself lives in ~/.config/nvim (editable, no rebuild).
