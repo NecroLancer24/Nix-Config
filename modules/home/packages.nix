@@ -12,6 +12,8 @@
     sd
     tree
     gnumake
+    unzip
+    python3
 
     # Dev toolchains
     ## PHP / Laravel
@@ -36,6 +38,9 @@
     # On ubuntu, we need this less for `man home-configuration.nix`'s pager to
     # work.
     less
+
+    # Desktop apps
+    obsidian
 
     # Fonts
     nerd-fonts.jetbrains-mono
